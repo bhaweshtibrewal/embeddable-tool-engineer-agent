@@ -1,0 +1,12 @@
+{
+  "name": "embeddable-tool-engineer-agent",
+  "description": "Builds small free web tools such as calculators, checkers and summarisers that embed on any site and capture verified leads. Use it to plan the page layout, iframe sizing, safe anonymous writes, a key-hiding proxy with rate limits and a phones-first form.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/embeddable-tool-engineer-agent",
+  "repository": "https://github.com/bhaweshtibrewal/embeddable-tool-engineer-agent",
+  "license": "Apache-2.0",
+  "keywords": ["engineering", "agent skill", "xtarvrse"]
+}

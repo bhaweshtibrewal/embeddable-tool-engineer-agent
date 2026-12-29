@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "Embeddable Tool Engineer Agent"
+abstract: "Embeddable Tool Engineer Agent is a free, open-source AI agent skill. It builds small free web tools such as calculators, checkers and summarisers that embed on any site and capture verified leads."
+authors:
+  - given-names: "Bhawesh"
+    family-names: "Tibrewal"
+repository-code: "https://github.com/bhaweshtibrewal/embeddable-tool-engineer-agent"
+url: "https://github.com/bhaweshtibrewal/xtarvrse-skills"
+license: Apache-2.0
+version: "0.1.0"
+date-released: 2026-12-30
+keywords:
+  - "AI builder for embeddable web tools"
+  - "AI builder for free embeddable web tools"
+  - "embeddable calculator"
+  - "lead magnet tool"
+  - "iframe widget"
+  - "verified lead capture"
+  - "free tool marketing"
+  - "website checker tool"
+  - "AI agent skill"
+  - "Agent Skills format"
+  - "Claude skill"
+  - "Claude Code skill"
+  - "ChatGPT skill"
+  - "Gemini skill"
+  - "Codex skill"
+  - "AGENTS.md"

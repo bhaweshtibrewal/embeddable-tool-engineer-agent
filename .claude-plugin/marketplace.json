@@ -1,0 +1,14 @@
+{
+  "name": "embeddable-tool-engineer-agent",
+  "description": "Builds small free web tools such as calculators, checkers and summarisers that embed on any site and capture verified leads. Use it to plan the page layout, iframe sizing, safe anonymous writes, a key-hiding proxy with rate limits and a phones-first form.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "embeddable-tool-engineer-agent",
+      "source": "./",
+      "description": "Builds small free web tools such as calculators, checkers and summarisers that embed on any site and capture verified leads. Use it to plan the page layout, iframe sizing, safe anonymous writes, a key-hiding proxy with rate limits and a phones-first form."
+    }
+  ]
+}
