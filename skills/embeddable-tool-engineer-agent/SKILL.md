@@ -1,13 +1,13 @@
 ---
 name: embeddable-tool-engineer-agent
 description: >-
-  Builds small free web tools such as calculators, checkers and summarisers that embed on any site and capture verified leads. Use it to plan the page layout, iframe sizing, safe anonymous writes, a key-hiding proxy with rate limits and a phones-first form.
+  Use when a tool must run inside someone else's page: a free calculator to embed on your site and partner sites, an embed with a white gap below it, dropdowns that open out of sight, a summariser that calls a model without exposing your key or a lead form that confirms the phone number. Also before an embed goes onto a partner's page. Builds the page, the iframe messages and a safe backend. Includes a lint for the usual embed mistakes. Not for a full site (use website-frontend-engineer-agent) or hardening an existing API (use backend-hardening-engineer-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/embeddable-tool-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Embeddable Tool Engineer Agent
@@ -170,8 +170,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `embeddable-tool-engineer-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/embeddable-tool-engineer-agent and opens a pull request that adds the
-  text to `skills/embeddable-tool-engineer-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/embeddable-tool-engineer-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
