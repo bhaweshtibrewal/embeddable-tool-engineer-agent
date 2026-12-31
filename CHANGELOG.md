@@ -2,6 +2,12 @@
 
 All notable changes to Embeddable Tool Engineer Agent are listed here. Versions follow semantic versioning.
 
+## v0.4.2
+
+- The page has a new title: "Embeddable Tool Engineer: build tools that work on other people's websites". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.4.1
 
 Fixes to `embed_lint.py`. Some of these gave a false "0 problem(s)", so run it again on tools you passed before.
