@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/embeddable-tool-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Embeddable Tool Engineer Agent
@@ -123,6 +123,11 @@ the user can save as project knowledge and paste into the next chat.
 - A host-side script that sizes the frame and posts the visible slice.
 - The database function and access rules, or the server route for the proxy.
 - `embed-notes.md`: host set-up steps, allowed origins, limits and spend caps.
+
+## What the script does not see
+
+`embed_lint.py` knows only a few shapes of keys, so a clean run is not proof that no secret is in the code: use a secret scanner too.
+It sees that a listener reads the sender's origin, not that the comparison is right.
 
 ## Quality checklist
 

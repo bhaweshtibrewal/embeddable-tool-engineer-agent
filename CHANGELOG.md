@@ -2,6 +2,17 @@
 
 All notable changes to Embeddable Tool Engineer Agent are listed here. Versions follow semantic versioning.
 
+## v0.4.1
+
+Fixes to `embed_lint.py`. Some of these gave a false "0 problem(s)", so run it again on tools you passed before.
+
+- Fixed: a path that does not exist, or a folder without front-end files, passed. That is now exit 2, and the number of files read is printed.
+- Fixed: `postMessage(JSON.stringify(x), '*')`, a call over several lines and `targetOrigin: '*'` were not seen.
+- Fixed: a listener counted as checked when the file used `location.origin` anywhere. Only the sender's origin counts now. `onmessage =` is checked too.
+- Fixed: `apiKey`, `API_KEY` and keys that start with `sk-proj-` were not seen.
+- Fixed: small fonts in rem, in decimals and in `fontSize` were not seen.
+- Fixed: `.mjs`, `.cjs` and files with an ending in capitals were skipped.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.
