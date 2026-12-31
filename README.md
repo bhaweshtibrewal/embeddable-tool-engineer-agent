@@ -49,9 +49,6 @@ The server route limits visitors and checks a daily cap before it uses the key i
 
 **What it won't do:** a full site (use the [Website Frontend Engineer Agent](https://github.com/bhaweshtibrewal/website-frontend-engineer-agent)) or hardening an existing API (use the [Backend Hardening Engineer Agent](https://github.com/bhaweshtibrewal/backend-hardening-engineer-agent)).
 
-**What the script does not see:** `embed_lint.py` knows only a few shapes of keys, so a clean run is not proof that no secret is in the code: use a secret scanner too.
-It sees that a listener reads the sender's origin, not that the comparison is right.
-
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
@@ -64,6 +61,9 @@ It sees that a listener reads the sender's origin, not that the comparison is ri
 - **Launch listing hand-off.** Each free tool goes to the launch owner ready to list in directories and registries.
 - **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/embeddable-tool-engineer-agent.md`, detects what
   it can and asks at most 5 questions with defaults (never a secret, never over your edits).
+
+**What the script does not see:** `embed_lint.py` knows only a few shapes of keys, so a clean run is not proof that no secret is in the code: use a secret scanner too.
+It sees that a listener reads the sender's origin, not that the comparison is right.
 
 </details>
 
