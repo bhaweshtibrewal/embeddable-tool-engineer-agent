@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Embeddable Tool Engineer Agent: Builds small free web tools such as calculators, checkers and summarisers that embed on any site and capture verified leads. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Embeddable Tool Engineer Agent: Build a small tool that fits any partner's page and keeps your key on the server. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Embeddable Tool Engineer Agent: AI builder for embeddable web tools
 
-<h3>Build a tool that drops into any partner's page and never leaks your key.</h3>
+<h3>Build a small tool that fits any partner's page and keeps your key on the server.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -78,6 +78,7 @@ git clone https://github.com/bhaweshtibrewal/embeddable-tool-engineer-agent
 cd embeddable-tool-engineer-agent/examples
 python3 ../skills/embeddable-tool-engineer-agent/scripts/embed_lint.py bad/embed.js bad/tool.css
 python3 ../skills/embeddable-tool-engineer-agent/scripts/embed_lint.py good/embed.js good/tool.css
+python3 ../skills/embeddable-tool-engineer-agent/scripts/embed_lint.py bad/embed.js
 ```
 
 </details>
