@@ -1,6 +1,6 @@
 # Embeddable Tool Engineer Agent
 
-> Embeddable Tool Engineer Agent: AI builder for embeddable web tools, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It builds small free web tools such as calculators, checkers and summarisers that embed on any site and capture verified leads. Free under Apache-2.0.
+> Embeddable Tool Engineer Agent: AI builder for embeddable web tools, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Build a small tool that fits any partner's page and keeps your key on the server. Builds the page, the iframe messages and a safe backend. Includes a lint for the usual embed mistakes. Free under Apache-2.0.
 
 Embeddable Tool Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/embeddable-tool-engineer-agent. Apache-2.0. See NOTICE.
