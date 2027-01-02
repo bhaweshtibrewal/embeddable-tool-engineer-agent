@@ -69,3 +69,25 @@ def test_keys_in_other_spellings():
     for js in (f"const apiKey = '{long}'", f"API_KEY: \"{long}\"", f"'apiKey': `{long}`", "k = '" + "sk-" + "proj-" + long + "'"):
         assert any("secret" in p for p in el.lint_text("a.js", js)), js
     assert el.lint_text("a.js", "class='task-" + "b" * 20 + "'") == []
+
+
+# Found in the script sweep of 2 January 2027. Each of these failed before v0.4.4.
+def test_any_origin_as_the_fallback_is_found():
+    for js in ("parent.postMessage(m, origin || '*');", 'parent.postMessage(m, cfg?.origin ?? "*");', "parent.postMessage(m, o ? o : '*');",
+               "parent.postMessage('height):' + h, '*');", "parent.postMessage({a: f(')')}, { targetOrigin: o || '*' });"):
+        assert any("any origin" in p for p in el.lint_text("a.js", js)), js
+    for js in ("parent.postMessage({type: x || '*'}, HOST);", "parent.postMessage(m, o === '*' ? HOST : o);", "parent.postMessage('a, \\'*\\'', HOST);"):
+        assert el.lint_text("a.js", js) == [], js
+
+
+def test_viewport_without_quotes_is_a_viewport():
+    for tag in ("<meta name=viewport content=width=device-width>", "<meta content='width=device-width' name = 'viewport'>"):
+        assert el.lint_text("a.html", "<html><head>" + tag + "</head></html>") == [], tag
+    assert el.lint_text("a.html", "<html><head><meta name=viewporter></head></html>")
+
+
+def test_small_font_in_the_short_form():
+    for css in ("input{font:14px/1.4 Arial}", "input { font: italic 600 .9rem/1.5 Arial }"):
+        assert any("under 16px" in p for p in el.lint_text("a.css", css)), css
+    for css in ("input{font:16px Arial}", "input{font:inherit}", "input{font:600 1rem/1.2 Arial}", "input{--my-font:14px}"):
+        assert el.lint_text("a.css", css) == [], css

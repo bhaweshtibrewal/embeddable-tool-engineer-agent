@@ -2,6 +2,13 @@
 
 All notable changes to Embeddable Tool Engineer Agent are listed here. Versions follow semantic versioning.
 
+## v0.4.4
+
+- Fixed: `embed_lint.py` missed a message to any origin when the star is the fallback, such as `origin || '*'`. It also missed one after a
+  text with a bracket in it.
+- Fixed: `font: 14px Arial` was not seen as a small font.
+- Fixed: a page with `<meta name=viewport ...>` without quotes was reported as a page without a viewport tag.
+
 ## v0.4.3
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

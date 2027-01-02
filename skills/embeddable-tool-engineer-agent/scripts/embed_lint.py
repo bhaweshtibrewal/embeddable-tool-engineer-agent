@@ -17,11 +17,13 @@ CHECKS = [
      "looks like a secret in browser code: move it to the server"),
 ]
 FONT = re.compile(r"\bfont-size\s*:\s*(\d*\.?\d+)(px|rem)\b|\bfontSize\s*:\s*(?:['\"](\d*\.?\d+)(px|rem)['\"]|(\d+(?:\.\d+)?)(?=\s*[,}\n]))")
+SHORT_FONT = re.compile(r"(?<![\w-])font\s*:([^;{}\"']{0,80}?)(?<![\w.])(\d*\.?\d+)(px|rem)\b")
+STAR = re.compile(r"(?:\|\||\?\?|:|,|^)\s*(['\"`])\*\1")
 ANY_ORIGIN = re.compile(r"(?:,|\btargetOrigin\s*:)\s*(['\"`])\*\1\s*(?:,|\}|$)")
 LISTENER = re.compile(r"addEventListener\(\s*['\"`]message['\"`]|\bonmessage\s*=(?!=)")
 # The sender's origin: event.origin or a destructured { origin }. The page's own location.origin is no check.
 ORIGIN = re.compile(r"(?<!location)\.origin\b|\{[^{}]*\borigin\b[^{}]*\}\s*(?:\)\s*(?:=>|\{)|=\s*\w)")
-VIEWPORT = re.compile(r"<meta[^>]+name=['\"]viewport['\"]", re.I)
+VIEWPORT = re.compile(r"<meta[^>]+?name\s*=\s*(?:['\"]viewport['\"]|viewport(?=[\s/>]))", re.I)
 
 
 class Stop(Exception):
@@ -47,19 +49,27 @@ def files(paths):
             raise Stop(f"{p} is not a front-end file")
 
 
+PIECE = re.compile(r"'(?:[^'\\\n]|\\.)*'|\"(?:[^\"\\\n]|\\.)*\"|`(?:[^`\\]|\\.)*`|[()\[\]{},]", re.S)
+
+
 def calls(text, name):
-    """(line, arguments) of every call, also over several lines and with brackets inside."""
+    """(line, arguments, what follows the first comma) of every call, also over several lines and with brackets or quotes inside."""
     for m in re.finditer(re.escape(name) + r"\s*\(", text):
-        depth, end = 1, m.end()
-        while end < len(text) and depth:
-            depth += (text[end] == "(") - (text[end] == ")")
-            end += 1
-        yield text.count("\n", 0, m.start()) + 1, text[m.end():end - 1]
+        depth, end, rest = 1, len(text), None
+        for p in PIECE.finditer(text, m.end()):
+            sign = p.group()
+            depth += (sign in "([{") - (sign in ")]}")
+            if not depth:
+                end = p.start()
+                break
+            if sign == "," and depth == 1 and rest is None:
+                rest = p.end()
+        yield text.count("\n", 0, m.start()) + 1, text[m.end():end], text[rest:end] if rest else ""
 
 
 def too_small(line):
-    for m in FONT.finditer(line):
-        size, unit = (m.group(1) or m.group(3) or m.group(5)), (m.group(2) or m.group(4) or "px")
+    sizes = [(m.group(1) or m.group(3) or m.group(5), m.group(2) or m.group(4) or "px") for m in FONT.finditer(line)]
+    for size, unit in sizes + [m.group(2, 3) for m in SHORT_FONT.finditer(line)]:
         if float(size) * (16 if unit == "rem" else 1) < 16:
             return True
     return False
@@ -67,7 +77,7 @@ def too_small(line):
 
 def lint_text(name, text):
     found = [(line, 0, "postMessage to any origin: name the exact host origin")
-             for line in sorted({n for n, args in calls(text, "postMessage") if ANY_ORIGIN.search(args.strip())})]
+             for line in sorted({n for n, args, rest in calls(text, "postMessage") if ANY_ORIGIN.search(args.strip()) or STAR.search(rest.strip())})]
     for i, line in enumerate(text.splitlines(), 1):
         found += [(i, k, msg) for k, (rx, msg) in enumerate(CHECKS, 1) if rx.search(line)]
         if too_small(line):
