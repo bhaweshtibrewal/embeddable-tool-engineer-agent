@@ -1,5 +1,5 @@
 {
-  "description": "Embeddable Tool Engineer Agent: AI builder for embeddable web tools, a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It builds small free web tools such as calculators. Apache-2.0.",
+  "description": "Embeddable Tool Engineer Agent: AI builder for embeddable web tools, a free, open-source AI agent skill for any AI assistant or agent. It builds small free web tools such as calculators. Apache-2.0.",
   "homepage": "https://bhaweshtibrewal.com/ai-agents/embeddable-tool-engineer-agent/",
   "topics": [
     "embeddable-widget",
@@ -12,16 +12,13 @@
     "growth-engineering",
     "marketing-engineering",
     "agent-skills",
-    "claude-skills",
-    "claude-code-skill",
     "open-source",
-    "codex-skills",
-    "chatgpt-skills",
-    "gemini-skills",
-    "cursor-skills",
-    "copilot-skills",
     "ai-agent-skills",
-    "xtarvrse"
+    "xtarvrse",
+    "ai-assistant",
+    "agent-skill",
+    "skill-md",
+    "ai-coding-agent"
   ],
   "social_preview": "assets/social-preview.png"
 }
